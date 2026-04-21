@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoLapor - Pengaduan Lingkungan Kotor</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons for icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <nav class="navbar glass-panel">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class='bx bx-leaf'></i>
+                <span>EcoLapor</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="active">Beranda</a>
+                <a href="#buat-laporan">Buat Laporan</a>
+                <a href="admin.html" class="btn btn-outline">Admin Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>Wujudkan Lingkungan yang <span>Bersih & Sehat</span></h1>
+                <p>Laporkan masalah lingkungan, tumpukan sampah, atau pencemaran di sekitar Anda. Bersama kita ciptakan perubahan nyata untuk lingkungan yang lebih baik.</p>
+                <a href="#buat-laporan" class="btn btn-primary btn-large">
+                    Lapor Sekarang <i class='bx bx-right-arrow-alt'></i>
+                </a>
+            </div>
+            <div class="hero-stats glass-panel">
+                <div class="stat-item">
+                    <h3 id="stat-total">0</h3>
+                    <p>Total Laporan</p>
+                </div>
+                <div class="stat-item">
+                    <h3 id="stat-selesai" class="text-accent">0</h3>
+                    <p>Diselesaikan</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-bg-glow"></div>
+    </header>
+
+    <main class="container">
+        <section id="buat-laporan" class="report-section">
+            <div class="section-header">
+                <h2>Buat Laporan Baru</h2>
+                <p>Isi formulir di bawah ini dengan detail yang akurat</p>
+            </div>
+            <div class="form-container glass-panel">
+                <form id="reportForm">
+                    <div class="form-group">
+                        <label for="reporterName">Nama Pelapor</label>
+                        <input type="text" id="reporterName" placeholder="Masukkan nama Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Lokasi Kejadian</label>
+                        <input type="text" id="location" placeholder="Contoh: Jl. Sudirman No. 12, RT 01/RW 02" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Deskripsi Masalah</label>
+                        <textarea id="description" rows="5" placeholder="Jelaskan kondisi lingkungan kotor atau tumpukan sampah yang terjadi..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        Kirim Laporan <i class='bx bx-send'></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <section id="daftar-laporan" class="recent-reports">
+            <div class="section-header">
+                <h2>Laporan Terbaru</h2>
+                <p>Pantau laporan yang masuk dari masyarakat</p>
+            </div>
+            <div class="reports-grid" id="publicReportsGrid">
+                <!-- Laporan akan dimuat di sini oleh JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 EcoLapor. Platform Pengaduan Lingkungan Masyarakat.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            app.initPublicPage();
+        });
+    </script>
+</body>
+</html>

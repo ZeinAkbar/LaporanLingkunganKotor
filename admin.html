@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - EcoLapor</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body class="admin-body">
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <i class='bx bx-leaf'></i>
+                    <span>EcoAdmin</span>
+                </a>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="active">
+                    <a href="admin.html">
+                        <i class='bx bx-grid-alt'></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="index.html">
+                        <i class='bx bx-home-alt'></i>
+                        <span>Kembali ke Web</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="admin-header glass-panel">
+                <div class="header-search">
+                    <i class='bx bx-search'></i>
+                    <input type="text" id="searchReport" placeholder="Cari laporan...">
+                </div>
+                <div class="admin-profile">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=3b82f6&color=fff" alt="Admin" class="avatar">
+                    <span>Administrator</span>
+                </div>
+            </header>
+
+            <div class="admin-content">
+                <div class="dashboard-stats">
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon bg-primary-light">
+                            <i class='bx bx-file text-primary'></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Total Laporan</h3>
+                            <p id="admin-stat-total">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon bg-warning-light">
+                            <i class='bx bx-time-five text-warning'></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Menunggu</h3>
+                            <p id="admin-stat-menunggu">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon bg-info-light">
+                            <i class='bx bx-loader-circle text-info'></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Diproses</h3>
+                            <p id="admin-stat-diproses">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon bg-success-light">
+                            <i class='bx bx-check-circle text-accent'></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Selesai</h3>
+                            <p id="admin-stat-selesai">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reports-table-container glass-panel">
+                    <div class="table-header">
+                        <h2>Manajemen Laporan</h2>
+                        <div class="filter-group">
+                            <select id="statusFilter" class="form-select">
+                                <option value="Semua">Semua Status</option>
+                                <option value="Menunggu">Menunggu</option>
+                                <option value="Diproses">Diproses</option>
+                                <option value="Selesai">Selesai</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="reports-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Tanggal</th>
+                                    <th>Pelapor</th>
+                                    <th>Lokasi</th>
+                                    <th>Deskripsi</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminReportsTableBody">
+                                <!-- Data will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for showing full details (optional, but good for UX) -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content glass-panel">
+            <span class="close-modal">&times;</span>
+            <h2>Detail Laporan</h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            app.initAdminPage();
+        });
+    </script>
+</body>
+</html>
